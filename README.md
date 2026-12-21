@@ -46,29 +46,29 @@ Add the markup:
 ></scratch-reveal>
 ```
 
-Drag across the mask to reveal the image. Once more than 60% has been cleared, the remaining mask fades out. Default styles are installed inside the element's shadow root.
+Drag across the mask to reveal the image. Once more than 60% has been cleared, the remaining mask fades out. The element applies its default styles inside its shadow root.
 
 ## API
 
 - `registerScratchRevealElement(tagName?)` defines `<scratch-reveal>` or a custom tag. Repeated calls for an already registered tag do nothing.
 - `installScratchReveal(app)` registers the default tag and sets `app.config.globalProperties.$scratchReveal` to `true`.
-- `scratchRevealCssText` exports the packaged minified CSS text.
+- `scratchRevealCssText` contains the package's minified CSS.
 
 ### Attributes
 
 | Attribute | Type | Default | Description |
 | --- | --- | --- | --- |
-| `width` / `height` | `number` | Layout size when omitted | Explicit canvas size in pixels. Without a measurable layout size, initialization can use the mask's natural size or a `300` px fallback. |
-| `complete-percent` | `number` | `0` when absent | Complete when the cleared percentage is strictly greater than this value. Set `60` for the behavior in the example. |
+| `width` / `height` | `number` | Layout size when omitted | Explicit canvas size in pixels. When omitted, each dimension uses the element's layout size or falls back to `300` px. If both attributes are omitted and both measured layout dimensions are zero, initialization uses the mask's natural dimensions when available. |
+| `complete-percent` | `number` | `0` when absent | Marks the reveal as complete when the cleared percentage is strictly greater than this value. Set `60` for the behavior in the example. |
 | `brush-src` | `string` | Absent; required | Brush image URL. |
 | `brush-size` | Numeric string or pixel string | `0` | Brush width as a percentage of the smaller canvas dimension, such as `15` or `15%`. Use `80px` for pixels. `0` uses the image's natural size. |
 | `mask-src` | `string` | Absent; required | Mask image URL. |
 | `background-src` | `string` | Absent; required | Background image URL. |
-| `show-status` | Boolean attribute | Absent (`false`) | Show waiting or error messages. Presence enables it, including `show-status="false"`. |
+| `show-status` | Boolean attribute | Absent (`false`) | Shows waiting or error messages whenever the attribute is present, even with `show-status="false"`. |
 
 In the current custom element, an omitted or empty `complete-percent` becomes `0`. A value that cannot be parsed as a finite number falls back to `60`.
 
-Changing `brush-size` updates the brush without rebuilding. Changing width or height updates the canvas size; resizing an unfinished canvas resets its scratch progress. Changing image sources, `complete-percent`, or `show-status` rebuilds the scratch surface.
+Changing `brush-size` updates the brush without rebuilding the scratch surface. Changing width or height can resize the canvas while the reveal is unfinished; resizing resets scratch progress. Changing image sources, `complete-percent`, or `show-status` rebuilds the surface.
 
 ### Events
 
@@ -100,7 +100,7 @@ The `complete` payload reports `100` when completion begins, before the remainin
 
 ## Size to a container
 
-Omit `width` and `height` and give the element a layout size:
+Omit `width` and `height` and size the element with CSS:
 
 ```html
 <div style="width: 420px; height: 240px;">
@@ -116,7 +116,7 @@ Omit `width` and `height` and give the element a layout size:
 </div>
 ```
 
-The element observes its size and resizes the canvas. Resizing an unfinished surface clears the scratch progress.
+If the browser supports `ResizeObserver`, the element watches its size and resizes the canvas while the reveal is unfinished. Resizing clears scratch progress.
 
 ## Vue 3.5+
 
@@ -139,7 +139,7 @@ export default defineConfig({
 });
 ```
 
-With the three image files from Quick start available, this component registers the element and displays the scratch surface:
+With the three image files from Quick start in place, register and use the element in a Vue component:
 
 ```vue
 <script setup lang="ts">
@@ -162,7 +162,7 @@ registerScratchRevealElement();
 </template>
 ```
 
-To register once in your app entry instead, use the plugin helper:
+To register the element once in your app's entry point instead, use the plugin helper:
 
 ```ts
 import { createApp } from 'vue';
@@ -191,9 +191,9 @@ The type declaration supplements the compiler setting; it does not replace it.
 
 ## Styling
 
-The element installs its Shadow DOM styles using constructable stylesheets with a `<style>` fallback. Set the host's dimensions in your app CSS when using automatic sizing.
+The element uses constructable stylesheets for its Shadow DOM styles, falling back to a `<style>` element. Set the host's dimensions in your app CSS when using automatic sizing.
 
-`scratchRevealCssText` is available for your own CSS pipeline. A sidecar stylesheet is also exported:
+You can use `scratchRevealCssText` in your own CSS pipeline or import the separate stylesheet:
 
 ```ts
 import 'scratch-reveal/scratch-reveal.css';
@@ -203,4 +203,4 @@ Document-level stylesheet imports do not override styles inside the shadow root.
 
 ## License
 
-MIT
+[MIT](./LICENSE)

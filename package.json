@@ -1,9 +1,9 @@
 {
   "name": "scratch-reveal",
-  "version": "2.0.3",
-  "description": "Scratch & reveal Web Component: mask + background with brush-only reveal, Vue-friendly, shadow-styled.",
+  "version": "2.0.4",
+  "description": "Interactive scratch-to-reveal Web Component with customizable canvas masks and brushes.",
   "type": "module",
-  "author": "Maxim <m@nilmuse.com>",
+  "author": "Max Gordeev <m@nilmuse.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -75,16 +75,14 @@
     "typescript": "6.0.3"
   },
   "keywords": [
-    "typescript",
-    "frontend",
-    "library",
-    "scratch",
+    "scratch-card",
     "scratch card",
-    "scratch reveal",
+    "scratch-to-reveal",
+    "scratch-off",
+    "image-reveal",
     "canvas",
-    "game",
-    "ui",
-    "component",
-    "interactive"
+    "canvas-mask",
+    "web-component",
+    "custom-elements"
   ]
 }

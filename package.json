@@ -1,9 +1,9 @@
 {
   "name": "scratch-reveal",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Interactive scratch-to-reveal Web Component with customizable canvas masks and brushes.",
   "type": "module",
-  "author": "Max Gordeev <m@nilmuse.com>",
+  "author": "Max Efremov <m@nilmuse.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
